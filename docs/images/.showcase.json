@@ -1,0 +1,70 @@
+{
+ "outputs": {
+  "banner.png": {
+   "bytes": 68265,
+   "chips": [
+    {
+     "box": [
+      520,
+      257.9,
+      72.2,
+      38
+     ],
+     "kind": "key",
+     "source": "cli",
+     "text": "Rust"
+    },
+    {
+     "box": [
+      604.2,
+      257.9,
+      122.8,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "Runbooks"
+    },
+    {
+     "box": [
+      739.1,
+      257.9,
+      80.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "Tests"
+    }
+   ],
+   "fingerprint": "1c66ca2253337d520a9066010395c07ac1aed7b98e70dd22f3c19f8f4a3f9c86",
+   "icon_source": "cli",
+   "px": [
+    1280,
+    360
+   ],
+   "repository_id": 1354378100,
+   "scale": 1,
+   "sha256": "487df677032ea3d9daedf62ecf679e1fbe7bba1e5fd1e490419eb5c05b4e484e",
+   "staged_description": {
+    "live_description_sha256": "0dad0ec74799e9e7c0e705abf8d144eb1f41158b22bccc5cd203238f35bc1d0d",
+    "sha256": "ac0d5922a3db7c00a2d034e18806d73bb968c0a2073a7e7e1edf2dd307e58b48",
+    "text": "Coordinate game-playing agents and inspect or replay their recorded decisions."
+   }
+  },
+  "card.svg": {
+   "bytes": 24633,
+   "fingerprint": "1c66ca2253337d520a9066010395c07ac1aed7b98e70dd22f3c19f8f4a3f9c86",
+   "repository_id": 1354378100,
+   "sha256": "e1bd5e73f170223a7264e24784af9c9d96d179b84b6eec313b635a3ee70d2b14",
+   "staged_description": {
+    "live_description_sha256": "0dad0ec74799e9e7c0e705abf8d144eb1f41158b22bccc5cd203238f35bc1d0d",
+    "sha256": "ac0d5922a3db7c00a2d034e18806d73bb968c0a2073a7e7e1edf2dd307e58b48",
+    "text": "Coordinate game-playing agents and inspect or replay their recorded decisions."
+   }
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
