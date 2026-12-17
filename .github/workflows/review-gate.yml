@@ -153,12 +153,22 @@ jobs:
         # resolved the job fails, which is the intended fail-closed direction.
         env:
           GH_TOKEN: ${{ github.token }}
+          INPUT_NUMBER: ${{ inputs.number }}
+          EVENT_PR_NUMBER: ${{ github.event.pull_request.number }}
+          REVIEW_PR_NUMBER: ${{ github.event.review.pull_request.number }}
+          BASE_REPOSITORY: ${{ github.repository }}
         run: |
-          number="${{ inputs.number || github.event.pull_request.number || github.event.review.pull_request.number }}"
+          number="${INPUT_NUMBER:-${EVENT_PR_NUMBER:-$REVIEW_PR_NUMBER}}"
           if [ -z "$number" ]; then
             echo "::error::could not resolve a pull-request number from this event"
             exit 1
           fi
+          case "$number" in
+            ''|0*|*[!0-9]*)
+              echo "::error::pull-request number must be a positive decimal integer"
+              exit 1
+              ;;
+          esac
           cargo run -p sts2-review-gate --locked --release -- \
-            --repository "${{ github.repository }}" \
+            --repository "$BASE_REPOSITORY" \
             --number "$number"
