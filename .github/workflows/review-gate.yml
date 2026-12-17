@@ -136,21 +136,8 @@ jobs:
         # than vendored. These are its own tests, ported case for case.
         run: cargo test -p sts2-review-gate --locked
       - name: Require a review pinned to the pull-request head
-        # Reviews live on the base repository even when the head is a fork, so
-        # this always reads `github.repository` and never the head repo.
-        # `github.token` on a `pull_request` event is a read-only token scoped
-        # to the pull request, which is all this read needs.
-        #
-        # The PR number is read from `github.event.pull_request.number` on
-        # `pull_request`, and from `github.event.review.pull_request.number` on
-        # `pull_request_review` -- that event has no `github.event.pull_request`
-        # context at all. Resolving both here keeps the trigger honest: without
-        # the second expression this step would pass an empty `--number` and
-        # argparse would exit 2 on every review submission.
-        #
-        # `--number` is parsed as int by argparse, so an unresolved value is a
-        # hard error rather than a silent zero. If the number cannot be
-        # resolved the job fails, which is the intended fail-closed direction.
+        # Reviews live on the base repo; read PR number from pull_request,
+        # pull_request_review, or workflow_dispatch via env (never shell interpolation).
         env:
           GH_TOKEN: ${{ github.token }}
           INPUT_NUMBER: ${{ inputs.number }}
@@ -159,16 +146,5 @@ jobs:
           BASE_REPOSITORY: ${{ github.repository }}
         run: |
           number="${INPUT_NUMBER:-${EVENT_PR_NUMBER:-$REVIEW_PR_NUMBER}}"
-          if [ -z "$number" ]; then
-            echo "::error::could not resolve a pull-request number from this event"
-            exit 1
-          fi
-          case "$number" in
-            ''|0*|*[!0-9]*)
-              echo "::error::pull-request number must be a positive decimal integer"
-              exit 1
-              ;;
-          esac
-          cargo run -p sts2-review-gate --locked --release -- \
-            --repository "$BASE_REPOSITORY" \
-            --number "$number"
+          case "$number" in ''|0*|*[!0-9]*) echo "::error::invalid pull-request number"; exit 1 ;; esac
+          cargo run -p sts2-review-gate --locked --release -- --repository "$BASE_REPOSITORY" --number "$number"
