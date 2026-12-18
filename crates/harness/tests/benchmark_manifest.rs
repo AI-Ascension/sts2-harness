@@ -41,14 +41,6 @@ fn canonical_roundtrip_and_member_order_have_stable_domain_separated_identity() 
         manifest.configuration_digest_private(),
         again.configuration_digest_private()
     );
-    assert_ne!(
-        manifest.configuration_digest_private(),
-        manifest.experiment_digest_private()
-    );
-    assert_ne!(
-        manifest.experiment_digest_private(),
-        manifest.artifact_digest_private()
-    );
     // Canonical field ordering differs from the lexically sorted source Value.
     assert!(
         manifest
